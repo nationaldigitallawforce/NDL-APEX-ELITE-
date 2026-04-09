@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDL | Official Reporting Terminal</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="auth-screen">
+    <div class="glass-panel text-center pulse-glow">
+      <i class="material-icons title-icon">gavel</i>
+      <h1>NDL PORTAL</h1>
+      <p class="subtitle">Official Cyber-Crime & Incident Reporting Terminal.<br>Your IP Address will be securely logged.</p>
+      <div id="auth-loader" class="loader" style="display:none;"></div>
+      <button id="auth-btn" class="btn"><i class="material-icons">fingerprint</i> INITIATE SECURE SESSION</button>
+      <p id="auth-msg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <div id="session-hud">
+    <div class="hud-status"><i class="material-icons">vpn_lock</i> SECURE TUNNEL ACTIVE</div>
+    <div id="timer-display" class="timer">15:00</div>
+  </div>
+
+  <div id="form-screen" style="display:none;">
+    <div class="glass-panel form-container">
+      <h1><i class="material-icons">assignment</i> FILE A COMPLAINT</h1>
+      
+      <div class="input-group">
+        <label class="required-label">1. Complaint Category *</label>
+        <select id="f-category">
+          <option value="" disabled selected>-- Select Incident Type --</option>
+          <option value="CIVIL CASE">Civil Case</option>
+          <option value="FRAUD/SCAM CASE">Fraud / Financial Scam</option>
+          <option value="RELIGIOUS SENTIMENTS HURT">Religious Sentiments Hurt</option>
+          <option value="WOMEN HARRASMENT AND BULLYING CASE">Women Harassment / Cyber Bullying</option>
+        </select>
+      </div>
+
+      <div id="dynamic-fields"></div>
+
+      <div class="section-title"><i class="material-icons">person</i> VICTIM INFORMATION</div>
+      <div class="row-grid">
+        <div class="input-group"><label>Full Name *</label><input type="text" id="v-name" placeholder="Legal Name"></div>
+        <div class="input-group"><label>Email Address *</label><input type="email" id="v-email" placeholder="example@gmail.com"></div>
+      </div>
+      <div class="row-grid">
+        <div class="input-group"><label>Phone Number *</label><input type="tel" id="v-phone" placeholder="+91 xxxxxxxxxx"></div>
+        <div class="input-group"><label>Residential Address</label><input type="text" id="v-address" placeholder="City/State"></div>
+      </div>
+      <div class="input-group file-upload-box">
+        <label class="cyan-label">Upload Victim Face Photo (Required) *</label>
+        <input type="file" id="v-photo" accept="image/*">
+      </div>
+
+      <div class="section-title"><i class="material-icons">person_search</i> CULPRIT DETAILS</div>
+      <div class="input-group"><label>Culprit Name / Alias</label><input type="text" id="c-name" placeholder="Name or fake ID"></div>
+      <div class="row-grid">
+        <div class="input-group"><label>Platform / Medium</label><input type="text" id="c-platform" placeholder="Instagram, WhatsApp, Bank"></div>
+        <div class="input-group"><label>Culprit Contact/ID</label><input type="text" id="c-id" placeholder="Phone, A/C, or Link"></div>
+      </div>
+
+      <div class="section-title"><i class="material-icons">event_note</i> INCIDENT DETAILS</div>
+      <div class="row-grid">
+        <div class="input-group"><label>Date of Incident *</label><input type="date" id="i-date"></div>
+        <div class="input-group"><label>Approximate Time *</label><input type="time" id="i-time"></div>
+      </div>
+      <div class="input-group">
+        <label>Brief Description *</label>
+        <textarea id="i-desc" rows="4" placeholder="Describe what happened chronologically..."></textarea>
+      </div>
+      <div class="input-group file-upload-box-red">
+        <label class="red-label">Upload Primary Evidence (Images/PDF) *</label>
+        <input type="file" id="e-file">
+      </div>
+
+      <div class="legal-box">
+        <label class="checkbox-label">
+          <input type="checkbox" id="legal-check">
+          <span>I declare that the information provided is true. I understand my IP Address is being securely recorded.</span>
+        </label>
+      </div>
+
+      <div id="submit-loader" class="loader" style="display:none;"></div>
+      <button id="submit-btn" class="btn"><i class="material-icons">cloud_upload</i> SECURE SUBMIT</button>
+      <p id="submit-msg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+        </html>
+                                                                                                 
